@@ -84,8 +84,10 @@ Originais: `docs/marca/Logos da CondoMaps 01.png` (horizontal) e `02.png` (verti
 - **Cores do manual**: laranja `#EC6810` (principal, deve prevalecer) e pêssego `#FBC78E`. No digital, degradê
   `#FBC78E` → `#EC6810` (claro no alto à esquerda). Exceção de acessibilidade: botão com texto branco usa
   `--color-primary-500: #C2560C` (o `#EC6810` tem só 3,2:1 com branco).
-- **Tipografia do manual: Omnes** (Medium títulos, Regular texto). É fonte paga e não está no projeto: o site usa
-  Inter Tight até haver licença (Adobe Fonts ou compra). Não trocar por imitação.
+- **Tipografia do manual: Omnes** (Medium títulos, Regular texto). É paga e ainda não foi comprada: o site usa
+  **Nunito** (Google Fonts, parecida e gratuita) como provisória, com títulos em Medium (500). Para trocar: variável
+  `--font-marca` em `src/styles/variables.css` e o link de fontes em `src/components/shared/head-links.htm`
+  (Adobe Fonts: link `use.typekit.net`; compra: `.woff2` em `public/fonts/` com `@font-face`).
 - Produtos (5) e cores: Direciona `#787878` (texto/fundo com branco: `#5C5C5C`), Realty `#0C2D50`,
   Connect `#0370E5`, Market `#087F5B`, **Certifica `#542080`**. Símbolo do produto = símbolo oficial branco
   sobre a cor do produto, ou na cor do produto sobre branco (rodapé).

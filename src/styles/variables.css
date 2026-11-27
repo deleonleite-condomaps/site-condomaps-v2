@@ -3,7 +3,8 @@ All the varaiables are added here
 =========================== */
 @theme {
   /* =============== FONTS =============== */
-  --font-inter-tight: 'Inter Tight', sans-serif;
+  /* Provisória: o manual pede Omnes (paga). Quando houver licença, trocar só aqui e no link de head-links.htm. */
+  --font-marca: 'Nunito', sans-serif;
   /* =============== COLORS =============== */
   --color-primary-50: #FFF5EE;
   --color-primary-100: #FFE7D6;
