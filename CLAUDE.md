@@ -1,0 +1,112 @@
+# CLAUDE.md — Site CondoMaps v2
+
+Site institucional da CondoMaps (www.condomaps.com.br), feito a partir do template comprado **Nexsas** (tema
+`ai-chatbot`, licença Regular). Substitui o `../site-condomaps` (Next.js), que fica como referência de conteúdo,
+contatos e envio de formulário. Responder sempre em **português**.
+
+## Comandos
+
+```bash
+npm install
+npm run dev       # http://127.0.0.1:5101 (hot reload)
+npm test          # testes (node:test): formulário e cálculos das animações
+npm run build     # gera dist/ — é o que vai para o ar
+npm run preview   # serve o dist/ em http://127.0.0.1:5102
+npm run format    # Prettier (+ plugin do Tailwind)
+```
+
+No Windows, parar o `npx vite` em segundo plano não mata o processo filho: conferir a porta
+(`Get-NetTCPConnection -LocalPort 5101`) e encerrar o `node ... vite.js` que sobrar.
+
+## Stack
+
+HTML estático + **Tailwind CSS v4** (`@tailwindcss/vite`) + **Vite 6** + `vite-plugin-html-inject`. JavaScript puro.
+Bibliotecas do template, carregadas como globais por `src/components/shared/package-link.htm` (pasta `public/vendor/`):
+GSAP 3.12 (+ ScrollTrigger, SplitText, MotionPathPlugin, DrawSVG), Lenis, Swiper, Leaflet, marquee.
+**Não adicionar dependências**: o que o site precisa já está aqui.
+
+## Arquitetura
+
+| O quê | Onde |
+|---|---|
+| Páginas (cada uma vira uma entrada do build) | `index.html`, `solucoes.html`, `sobre.html`, `franquia.html`, `contato.html`, `privacidade.html`, `404.html` |
+| Seções da CondoMaps | `src/components/pages/condomaps/*.htm` |
+| Cabeçalho, menu do celular, rodapé | `src/components/pages/ai-chatbot/header.htm`, `mobile-menu.htm`, `footer.htm` |
+| `<head>` (SEO, fontes, CSS) | `src/components/shared/head-links.htm` — cada página passa `page`, `og-title`, `description` |
+| Estilos e cores | `src/styles/` (`variables.css` = tokens; `main.css` importa o resto) |
+| JS do template + nossos efeitos | `src/js/**`, importados em `src/main.js` |
+| Scripts avulsos de uma página | `public/*.js` (`contato-form.js`, `destaques.js`), com `<script src="./x.js" defer>` |
+| Formulário (Vercel Function) | `api/contato.js` |
+| Testes | `tests/*.test.js` |
+
+Montagem de página: `<Component src="src/components/..." atributo="valor" />`; dentro do `.htm`, `{=$atributo}`.
+
+### Efeitos de animação (todos com ajustes num objeto `CONFIG` no topo do arquivo)
+
+- **Home, hero**: 5 bolinhas dos produtos com parallax do mouse (`#scene` + `.parallax-effect`, script do template
+  `src/js/common/parallax-effect.js`) e partículas em mosaico (`ns-img-hero-dot-bg.png`). Em `condomaps/hero.htm`.
+- **Home, carrossel dos 5 produtos**: `condomaps/destaques.htm` + `public/destaques.js` (troca a cada 5 s, pausa).
+- **Sobre, órbitas do ecossistema**: `EcosystemOrbitBackground` → `condomaps/ecosystem-orbit-background.htm` +
+  `src/js/animation/ecosystem-orbit-background.js`.
+- **Franquia, mapa inteligente**: `SmartMapBackground` → `condomaps/smart-map-background.htm` +
+  `src/js/animation/smart-map-background.js`.
+
+Todo efeito: `aria-hidden`, `pointer-events-none`, respeita `prefers-reduced-motion`, pausa fora da tela
+(IntersectionObserver), sem parallax em touch, mais leve no celular, máscara que esmaece atrás do texto.
+
+## Armadilhas já descobertas (não redescobrir)
+
+- **`<p>` do template força `font-size`** (`src/styles/base.css`). Tamanho de texto em `<p>` vai **na própria tag**;
+  herdado do pai não vale.
+- **O plugin do `vite.config.js` move o primeiro `<script>` do HTML** para o lugar de `<!-- SCRIPT -->` (no rodapé).
+  Não colocar `<script>` no `<head>` das páginas; scripts próprios vão em `public/*.js` com `defer` no fim do body
+  ou em `src/js` importados no `main.js`.
+- **Tailwind v4 só gera classe que aparece em algum arquivo**. Classe ligada/desligada por JS precisa estar escrita no
+  markup também. Cor fixa com valor arbitrário (`bg-[#542080]`) funciona.
+- **Modo escuro** = classe `.dark` no `<html>` (`@custom-variant dark` em `main.css`), botão da lua do template.
+- Animações de entrada (`data-ns-animate`) só aparecem ao rolar: screenshot de página inteira precisa rolar antes.
+- O template traz **imagens de exemplo** (blocos cinza "2580x1378"). Nenhuma pode aparecer no site.
+- Pasta `src/` e `public/` já foram limpas das sobras do template (173 componentes e 275 imagens sem uso). Se
+  copiar algo do template original, trazer só o que for usado.
+
+## Marca
+
+- **CondoMaps** (nunca "CONDOMAPS" na tela, exceto na razão social). Logo/ícone: laranja `#EC6810`.
+- Botão laranja com texto branco: `--color-primary-500: #C2560C` (o `#EC6810` não tem contraste com branco).
+- Produtos (5) e cores: Direciona `#787878` (texto/fundo com branco: `#5C5C5C`), Realty `#0C2D50`,
+  Connect `#0370E5`, Market `#087F5B`, **Certifica `#542080`**.
+- Fontes: Inter Tight (template) no site; Outfit + Plus Jakarta Sans no rodapé (cópia do rodapé do site antigo).
+- Assinatura: "CondoMaps. Tudo se conecta." Textos-base: protótipo v6 (`../../template-comprado-para-sistes/empresas/condomaps-conteudo/`).
+
+## Regras de conteúdo
+
+- Não prometer funcionalidade de produto que ainda não existe. Não inventar números, clientes ou depoimentos.
+- **Franquia é por carteira de clientes, não por território.** Conforme o modelo, coworking ou sala com a cara da
+  CondoMaps. **Valores de licença e royalties ainda não definidos: não publicar números.**
+- Sem fotos por enquanto (decisão do dono). Seção que dependa de foto: usar cor/símbolo da marca ou não usar.
+- Contatos (iguais ao site antigo, `../site-condomaps/src/content/site.ts`): contato@condomaps.com.br,
+  WhatsApp +55 11 92740-5838, Instagram @condomaps, Cal.com para reunião. CNPJ 69.955.716/0001-49.
+  Endereço: Av. Anápolis, 100, Sala 1014, Bethaville, Barueri/SP, CEP 06404-301.
+- Política de privacidade: sem o nome de pessoa do encarregado (decisão do dono).
+
+## Formulários
+
+`contato.html` e `franquia.html` postam em `/api/contato` (JSON via `public/contato-form.js`; sem JS, POST comum e
+redirect de volta). Mesmos campos e regras do site antigo: validação estrita (campo desconhecido = recusa), campo isca
+`company_fax`, consentimento obrigatório, nenhum dado pessoal em log. Franquia: `interesse=franquia` + `regiao`
+(cidade/UF) obrigatório. Envio pelo **Resend** com `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`
+(ver `.env.example`; valores no `.env.local` do site antigo). Localmente (`npm run dev`) a função não roda: o
+formulário mostra a mensagem de erro, é esperado.
+
+## Antes de dar algo por pronto
+
+1. `npm test` e `npm run build` sem erro.
+2. Abrir as páginas tocadas no navegador (Playwright) em 1440 e 390 px, rolando a página: sem erro no console, sem
+   404, sem imagem quebrada, sem rolagem lateral, nada encostando em texto.
+3. Conferir também modo escuro e `prefers-reduced-motion` quando mexer em animação.
+4. Antes de publicar: agente `revisa-site` (`.claude/agents/revisa-site.md`).
+
+## Publicação (Vercel)
+
+`vercel.json` já define `npm run build` → `dist`; `api/` vira função. Cadastrar as 3 variáveis do Resend.
+Testar no endereço `.vercel.app` antes de apontar o domínio `www.condomaps.com.br` (hoje no site antigo).

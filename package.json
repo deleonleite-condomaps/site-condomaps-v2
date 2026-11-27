@@ -1,0 +1,27 @@
+{
+  "name": "site-condomaps-v2",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5101 --strictPort",
+    "build": "vite build && node post-build.js",
+    "preview": "vite preview --host 127.0.0.1 --port 5102",
+    "test": "node --test \"tests/*.test.js\"",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "terser": "^5.43.1",
+    "vite": "^6.3.1",
+    "prettier-plugin-tailwindcss": "^0.7.2"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "tailwindcss": "^4.1.4",
+    "vite-plugin-html-inject": "^1.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

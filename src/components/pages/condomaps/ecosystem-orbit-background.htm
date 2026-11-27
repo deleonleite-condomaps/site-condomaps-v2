@@ -1,0 +1,17 @@
+<!-- =========================
+EcosystemOrbitBackground: fundo decorativo (órbitas dos 5 produtos em volta da CondoMaps).
+O SVG é montado por src/js/animation/ecosystem-orbit-background.js; ajustes no CONFIG de lá.
+A máscara apaga as linhas no meio, onde fica o texto, e nas bordas.
+===========================-->
+<div
+  data-ecosystem-orbit
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] select-none md:h-[600px] xl:h-[640px]"
+>
+  <!-- brilho claro atrás do texto, como no fundo de referência -->
+  <div class="absolute top-[52%] left-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(226,230,238,0.9),rgba(226,230,238,0))] dark:bg-[radial-gradient(closest-side,rgba(255,255,255,0.05),rgba(255,255,255,0))]"></div>
+  <div
+    data-ecosystem-orbit-stage
+    class="absolute inset-x-0 top-0 bottom-0 mx-auto max-w-[1180px] [mask-image:radial-gradient(ellipse_46%_30%_at_50%_50%,rgba(0,0,0,0.05),rgba(0,0,0,0.35)_70%,#000_100%),linear-gradient(to_bottom,transparent,#000_22%,#000_62%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] [-webkit-mask-image:radial-gradient(ellipse_46%_30%_at_50%_50%,rgba(0,0,0,0.05),rgba(0,0,0,0.35)_70%,#000_100%),linear-gradient(to_bottom,transparent,#000_22%,#000_62%,transparent)]"
+  ></div>
+</div>

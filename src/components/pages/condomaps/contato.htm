@@ -1,0 +1,141 @@
+<!-- =========================
+Contato
+===========================-->
+<section class="pt-32 sm:pt-36 md:pt-42 xl:pt-[180px] pb-14 md:pb-16 lg:pb-20">
+  <div class="main-container">
+    <div class="mx-auto max-w-[680px] space-y-3 text-center mb-14 md:mb-[70px]">
+      <span data-ns-animate data-delay="0.1" class="badge badge-green-v2 mb-2">Contato</span>
+      <h1 data-ns-animate data-delay="0.2" class="font-medium">Vamos conversar.</h1>
+      <p data-ns-animate data-delay="0.3">
+        Conte ao nosso time como podemos ajudar seu condomínio ou sua empresa.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start xl:gap-[70px]">
+      <div
+        data-ns-animate
+        data-delay="0.4"
+        class="bg-secondary dark:bg-background-6 w-full space-y-6 rounded-[20px] p-8 md:p-11 lg:max-w-[371px]"
+      >
+        <div class="space-y-2.5">
+          <h2 class="text-heading-6 text-accent">Endereço</h2>
+          <address class="text-accent/80 not-italic">
+            Av. Anápolis, 100 · Sala 1014<br />
+            Bethaville · Barueri/SP<br />
+            CEP 06404-301
+          </address>
+        </div>
+        <div class="space-y-2.5">
+          <h2 class="text-heading-6 text-accent">Fale com a gente</h2>
+          <p class="text-accent/80"><a class="underline hover:text-accent" href="mailto:contato@condomaps.com.br">contato@condomaps.com.br</a></p>
+<p class="text-accent/80">WhatsApp <a class="underline hover:text-accent" href="https://wa.me/5511927405838" target="_blank" rel="noopener">+55 11 92740-5838</a></p>
+<p class="text-accent/80">Instagram <a class="underline hover:text-accent" href="https://www.instagram.com/condomaps/" target="_blank" rel="noopener">@condomaps</a></p>
+<p class="text-accent/80"><a class="underline hover:text-accent" href="https://cal.com/contato-condomaps-kqhxpd/site-condomaps?overlayCalendar=true" target="_blank" rel="noopener">Agendar uma reunião</a></p>
+        </div>
+      </div>
+
+      <div
+        data-ns-animate
+        data-delay="0.5"
+        class="dark:bg-background-6 w-full rounded-4xl bg-white p-6 md:p-8 lg:p-11"
+      >
+        <form id="formulario" action="/api/contato" method="POST" data-contato-form class="relative space-y-6">
+          <div class="flex flex-col gap-6 md:flex-row">
+            <div class="w-full space-y-2">
+              <label for="nome" class="text-tagline-2 text-secondary dark:text-accent block font-medium">Nome</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome" maxlength="200"
+                autocomplete="name"
+                required
+                placeholder="Seu nome"
+                class="dark:border-stroke-7 dark:bg-background-6 border-stroke-3 bg-background-1 text-tagline-2 placeholder:text-secondary/60 focus:border-secondary dark:placeholder:text-accent/60 dark:text-accent h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none"
+              />
+            </div>
+            <div class="w-full space-y-2">
+              <label for="email" class="text-tagline-2 text-secondary dark:text-accent block font-medium">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email" maxlength="200"
+                autocomplete="email"
+                required
+                placeholder="seu@email.com.br"
+                class="dark:border-stroke-7 dark:bg-background-6 border-stroke-3 bg-background-1 text-tagline-2 placeholder:text-secondary/60 focus:border-secondary dark:placeholder:text-accent/60 dark:text-accent h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none"
+              />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label for="perfil" class="text-tagline-2 text-secondary dark:text-accent block font-medium">Perfil</label>
+            <select
+              id="perfil"
+              name="perfil"
+              required
+              class="dark:border-stroke-7 dark:bg-background-6 border-stroke-3 bg-background-1 text-tagline-2 text-secondary focus:border-secondary dark:text-accent h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none"
+            >
+              <option value="" disabled selected>Selecione</option>
+              <option value="condominio">Síndico ou condomínio</option>
+              <option value="administradora">Administradora</option>
+              <option value="empresa">Empresa prestadora de serviços</option>
+              <option value="profissional">Profissional do setor</option>
+              <option value="parceiro">Parceiro comercial</option>
+              <option value="investidor">Investidor</option>
+              <option value="imprensa">Imprensa</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-6 md:flex-row">
+            <div class="w-full space-y-2">
+              <label for="telefone" class="text-tagline-2 text-secondary dark:text-accent block font-medium">Telefone / WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" autocomplete="tel" required maxlength="20" placeholder="(11) 90000-0000" class="dark:border-stroke-7 dark:bg-background-6 border-stroke-3 bg-background-1 text-tagline-2 placeholder:text-secondary/60 focus:border-secondary dark:placeholder:text-accent/60 dark:text-accent h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none" />
+            </div>
+            <div class="w-full space-y-2">
+              <label for="organizacao" class="text-tagline-2 text-secondary dark:text-accent block font-medium">Empresa / condomínio <span class="font-normal">(opcional)</span></label>
+              <input type="text" id="organizacao" name="organizacao" autocomplete="organization" maxlength="200" placeholder="Nome da empresa ou do condomínio" class="dark:border-stroke-7 dark:bg-background-6 border-stroke-3 bg-background-1 text-tagline-2 placeholder:text-secondary/60 focus:border-secondary dark:placeholder:text-accent/60 dark:text-accent h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label for="interesse" class="text-tagline-2 text-secondary dark:text-accent block font-medium">Interesse</label>
+            <select id="interesse" name="interesse" required class="dark:border-stroke-7 dark:bg-background-6 border-stroke-3 bg-background-1 text-tagline-2 text-secondary focus:border-secondary dark:text-accent h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none">
+              <option value="" disabled selected>Selecione</option>
+              <option value="geral">CondoMaps (geral)</option>
+              <option value="direciona">Direciona</option>
+              <option value="realty">Realty</option>
+              <option value="connect">Connect</option>
+              <option value="market">Market</option>
+              <option value="certifica">Certifica</option>
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label for="mensagem" class="text-tagline-2 text-secondary dark:text-accent block font-medium">Mensagem</label>
+            <textarea
+              id="mensagem"
+              name="mensagem" maxlength="2000"
+              rows="6"
+              required
+              placeholder="Como podemos ajudar?"
+              class="dark:bg-background-6 dark:border-stroke-7 border-stroke-3 bg-background-1 text-tagline-2 placeholder:text-secondary/60 focus:border-secondary dark:placeholder:text-accent/60 dark:text-accent w-full rounded-xl border px-[18px] py-3 font-normal focus:outline-none"
+            ></textarea>
+          </div>
+          <label class="text-tagline-3 flex items-start gap-3">
+            <input type="checkbox" name="consentimento" value="1" required class="mt-1 size-4 shrink-0 accent-[#C2560C]" />
+            <span>Autorizo o uso dos dados informados para retorno sobre esta solicitação, conforme a
+            <a href="./privacidade.html" class="text-secondary dark:text-accent underline">Política de privacidade</a>.</span>
+          </label>
+          <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label for="company_fax">Não preencha</label>
+            <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off" />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-md btn-primary hover:btn-secondary dark:hover:btn-accent w-full before:content-none"
+          >
+            <span>Enviar mensagem</span>
+          </button>
+          <p data-contato-status role="status" aria-live="polite" class="text-tagline-2 text-secondary dark:text-accent"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

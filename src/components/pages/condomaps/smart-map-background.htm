@@ -1,0 +1,11 @@
+<!-- =========================
+SmartMapBackground: fundo decorativo (mapa urbano com pontos, ondas e conexões). Conceitual: sem dados reais.
+O SVG é montado por src/js/animation/smart-map-background.js; ajustes no CONFIG de lá.
+A cor das ruas vem daqui (text-*); a máscara apaga o mapa atrás do texto e nas bordas.
+===========================-->
+<div data-smart-map aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 select-none">
+  <div
+    data-smart-map-stage
+    class="absolute inset-0 text-[#cfd5de] dark:text-white/10 [mask-image:radial-gradient(ellipse_40%_34%_at_50%_48%,rgba(0,0,0,0.08),rgba(0,0,0,0.45)_70%,#000_100%),linear-gradient(to_bottom,transparent,#000_20%,#000_75%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] [-webkit-mask-image:radial-gradient(ellipse_40%_34%_at_50%_48%,rgba(0,0,0,0.08),rgba(0,0,0,0.45)_70%,#000_100%),linear-gradient(to_bottom,transparent,#000_20%,#000_75%,transparent)]"
+  ></div>
+</div>
