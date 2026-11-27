@@ -5,3 +5,6 @@ dist/
 .env.*.local
 .vercel/
 .DS_Store
+
+# Manual da marca: confidencial (uso interno, diz o próprio manual) e o repositório é público
+docs/marca/*.pdf

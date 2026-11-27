@@ -36,6 +36,11 @@ npm run preview   # serve o dist/ em http://127.0.0.1:5102
 
 Instruções completas para desenvolvimento (arquitetura, armadilhas, regras): `CLAUDE.md`.
 
+## Marca
+
+Siga o manual (`docs/marca/`, o PDF fica só local). Logos e favicons do site são gerados dos PNGs oficiais:
+`python scripts/gera-marca.py docs/marca .` (precisa de `pip install pillow`).
+
 ## Regras de conteúdo
 
 - Não prometer funcionalidade de produto que ainda não existe.

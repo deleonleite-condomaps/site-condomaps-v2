@@ -69,13 +69,28 @@ Todo efeito: `aria-hidden`, `pointer-events-none`, respeita `prefers-reduced-mot
 - Pasta `src/` e `public/` já foram limpas das sobras do template (173 componentes e 275 imagens sem uso). Se
   copiar algo do template original, trazer só o que for usado.
 
-## Marca
+## Marca (seguir o manual: `docs/marca/Manual da Marca - CondoMaps.pdf`)
 
-- **CondoMaps** (nunca "CONDOMAPS" na tela, exceto na razão social). Logo/ícone: laranja `#EC6810`.
-- Botão laranja com texto branco: `--color-primary-500: #C2560C` (o `#EC6810` não tem contraste com branco).
+O PDF fica só local (`.gitignore`): o manual diz que é confidencial e o repositório é público.
+Originais: `docs/marca/Logos da CondoMaps 01.png` (horizontal) e `02.png` (vertical).
+
+- **Logo é sempre imagem oficial**, nunca texto digitado nem símbolo redesenhado. Arquivos em `public/images/marca/`:
+  `logo-horizontal.png` (positivo, fundo claro), `logo-horizontal-negativo.png` (branco: modo escuro e fundos
+  coloridos), `simbolo.png` (degradê oficial), `simbolo-mascara.png` (para símbolo de uma cor só, via CSS
+  `mask`, proporção 391/512). Regerar: `python scripts/gera-marca.py docs/marca .` (precisa de Pillow).
+- Proibido (manual, "uso indevido"): distorcer, mudar cor, mudar fonte do nome, mudar posição do símbolo, logo
+  colorido sobre fundo colorido (lá vai o negativo branco).
+- Tamanho mínimo: logo com nome 85 px de largura; só o símbolo, 30 px. Área de segurança: altura do "C" ao redor.
+- **Cores do manual**: laranja `#EC6810` (principal, deve prevalecer) e pêssego `#FBC78E`. No digital, degradê
+  `#FBC78E` → `#EC6810` (claro no alto à esquerda). Exceção de acessibilidade: botão com texto branco usa
+  `--color-primary-500: #C2560C` (o `#EC6810` tem só 3,2:1 com branco).
+- **Tipografia do manual: Omnes** (Medium títulos, Regular texto). É fonte paga e não está no projeto: o site usa
+  Inter Tight até haver licença (Adobe Fonts ou compra). Não trocar por imitação.
 - Produtos (5) e cores: Direciona `#787878` (texto/fundo com branco: `#5C5C5C`), Realty `#0C2D50`,
-  Connect `#0370E5`, Market `#087F5B`, **Certifica `#542080`**.
-- Fontes: Inter Tight (template) no site; Outfit + Plus Jakarta Sans no rodapé (cópia do rodapé do site antigo).
+  Connect `#0370E5`, Market `#087F5B`, **Certifica `#542080`**. Símbolo do produto = símbolo oficial branco
+  sobre a cor do produto, ou na cor do produto sobre branco (rodapé).
+- Rodapé: Outfit + Plus Jakarta Sans (cópia do rodapé do site antigo), logo oficial.
+- **CondoMaps** escrito assim (nunca "CONDOMAPS" na tela, exceto na razão social).
 - Assinatura: "CondoMaps. Tudo se conecta." Textos-base: protótipo v6 (`../../template-comprado-para-sistes/empresas/condomaps-conteudo/`).
 
 ## Regras de conteúdo

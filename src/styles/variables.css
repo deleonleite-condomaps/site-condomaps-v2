@@ -9,7 +9,7 @@ All the varaiables are added here
   --color-primary-100: #FFE7D6;
   --color-primary-200: #FFD3B3;
   --color-primary-300: #FFB37F;
-  --color-primary-400: #FF8A3D;
+  --color-primary-400: #EC6810;
   --color-primary-500: #C2560C;
   --color-primary-600: #A94507;
   --color-primary-700: #8A3906;
@@ -50,7 +50,7 @@ All the varaiables are added here
   --color-ns-ivory: #f4efe7;
   --color-ns-linen: #beab9a;
 
-  --color-gradient-1: linear-gradient(135deg, #FF8A3D 0%, #ffc2ad 100%);
+  --color-gradient-1: linear-gradient(135deg, #EC6810 0%, #FBC78E 100%);
   --color-gradient-2: linear-gradient(135deg, #FFE7D6 0%, #f99988 100%);
   --color-gradient-3: linear-gradient(135deg, #FFD3B3 0%, #FFE7D6 100%);
   --color-gradient-4: linear-gradient(135deg, #EC6810 0%, #FFB37F 100%);
@@ -61,7 +61,7 @@ All the varaiables are added here
   );
   --color-gradient-6: linear-gradient(#FFD3B3 0%, #FFE7D6 100%);
   --color-gradient-7: linear-gradient(#ffffff 0%, #FFD3B3 100%);
-  --color-gradient-8: linear-gradient(156deg, #ffffff 32.92%, #FF8A3D 91%);
+  --color-gradient-8: linear-gradient(156deg, #ffffff 32.92%, #EC6810 91%);
   --color-gradient-9: linear-gradient(156deg, #dfb0ff 32.92%, #fdbedc 91%);
   --color-gradient-10: linear-gradient(135deg, #FFD3B3 0%, #FFE7D6 100%);
   --color-gradient-11: linear-gradient(179deg, rgba(255, 255, 255, 0) 0.68%, #fff 79.47%);
