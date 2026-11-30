@@ -41,5 +41,68 @@ Hero
       <li><a href="./solucoes.html#certifica" class="flex items-center gap-2 rounded-full border border-stroke-1 dark:border-stroke-7 bg-white dark:bg-background-6 py-2 pl-2 pr-4 text-tagline-2 text-secondary dark:text-accent transition-colors hover:border-secondary dark:hover:border-accent"><span class="flex size-7 items-center justify-center rounded-full bg-[#542080]"><span aria-hidden="true" class="inline-block shrink-0 size-4 bg-[#fff] [mask:url(/images/marca/simbolo-mascara.png)_center/contain_no-repeat] [-webkit-mask:url(/images/marca/simbolo-mascara.png)_center/contain_no-repeat]"></span></span>Certifica</a></li>
     </ul>
     <p data-ns-animate data-delay="0.6" class="opacity-0 mt-8 text-tagline-2">CondoMaps. Tudo se conecta.</p>
+
+    <!-- Fotos: trocam sozinhas a cada 5 s (public/hero-fotos.js) -->
+    <figure
+      data-ns-animate
+      data-delay="0.7"
+      data-hero-fotos
+      class="opacity-0 relative mt-12 md:mt-20 lg:mt-[100px] rounded-xl md:rounded-2xl lg:rounded-4xl overflow-hidden"
+    >
+      <img
+        data-hero-foto
+        src="./images/hero/condomaps-1920.webp"
+        srcset="./images/hero/condomaps-960.webp 960w, ./images/hero/condomaps-1920.webp 1920w"
+        sizes="(min-width: 1320px) 1290px, 100vw"
+        width="1920"
+        height="1026"
+        alt="Prédio comercial com medidas da fachada destacadas em laranja, com a marca CondoMaps"
+        fetchpriority="high"
+        class="w-full h-full object-cover transition-opacity duration-1000 opacity-100"
+      />
+      <img
+        data-hero-foto
+        src="./images/hero/direciona-1920.webp"
+        srcset="./images/hero/direciona-960.webp 960w, ./images/hero/direciona-1920.webp 1920w"
+        sizes="(min-width: 1320px) 1290px, 100vw"
+        width="1920"
+        height="1026"
+        alt="Dois profissionais diante de um prédio, um anotando e outro com tablet, com a marca CondoMaps Direciona"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+      />
+      <img
+        data-hero-foto
+        src="./images/hero/connect-1920.webp"
+        srcset="./images/hero/connect-960.webp 960w, ./images/hero/connect-1920.webp 1920w"
+        sizes="(min-width: 1320px) 1290px, 100vw"
+        width="1920"
+        height="1026"
+        alt="Profissionais de várias áreas do condomínio usando o celular diante de uma parede azul, com a marca CondoMaps Connect"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+      />
+      <img
+        data-hero-foto
+        src="./images/hero/certifica-1920.webp"
+        srcset="./images/hero/certifica-960.webp 960w, ./images/hero/certifica-1920.webp 1920w"
+        sizes="(min-width: 1320px) 1290px, 100vw"
+        width="1920"
+        height="1026"
+        alt="Empresária segurando o certificado de empresa certificada e aprovada CondoMaps Certifica"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+      />
+      <button
+        type="button"
+        data-hero-fotos-pause
+        aria-label="Pausar troca das fotos"
+        class="absolute right-3 bottom-3 z-10 flex size-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-white"
+      >
+        <svg data-icon-pause xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+        <svg data-icon-play xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden size-4" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      </button>
+    </figure>
+    <script src="./hero-fotos.js" defer></script>
   </div>
 </section>

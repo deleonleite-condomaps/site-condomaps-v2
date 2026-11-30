@@ -45,6 +45,8 @@ Montagem de página: `<Component src="src/components/..." atributo="valor" />`; 
 
 - **Home, hero**: 5 bolinhas dos produtos com parallax do mouse (`#scene` + `.parallax-effect`, script do template
   `src/js/common/parallax-effect.js`) e partículas em mosaico (`ns-img-hero-dot-bg.png`). Em `condomaps/hero.htm`.
+- **Home, fotos do topo** (mesmo lugar e formato da imagem do template ai-chatbot): 4 fotos em
+  `public/images/hero/` (`.webp` 1920 e 960 px), troca a cada 5 s com fade, botão de pausa. `public/hero-fotos.js`.
 - **Home, carrossel dos 5 produtos**: `condomaps/destaques.htm` + `public/destaques.js` (troca a cada 5 s, pausa).
 - **Sobre, órbitas do ecossistema**: `EcosystemOrbitBackground` → `condomaps/ecosystem-orbit-background.htm` +
   `src/js/animation/ecosystem-orbit-background.js`.
@@ -100,7 +102,8 @@ Originais: `docs/marca/Logos da CondoMaps 01.png` (horizontal) e `02.png` (verti
 - Não prometer funcionalidade de produto que ainda não existe. Não inventar números, clientes ou depoimentos.
 - **Franquia é por carteira de clientes, não por território.** Conforme o modelo, coworking ou sala com a cara da
   CondoMaps. **Valores de licença e royalties ainda não definidos: não publicar números.**
-- Sem fotos por enquanto (decisão do dono). Seção que dependa de foto: usar cor/símbolo da marca ou não usar.
+- Fotos: só as enviadas pelo dono (hoje as 4 do topo da home). Seção que dependa de outra foto: usar cor/símbolo
+  da marca ou não usar. Foto nova: converter para `.webp` (1920 e 960 px), nunca PNG de vários MB.
 - Contatos (iguais ao site antigo, `../site-condomaps/src/content/site.ts`): contato@condomaps.com.br,
   WhatsApp +55 11 92740-5838, Instagram @condomaps, Cal.com para reunião. CNPJ 69.955.716/0001-49.
   Endereço: Av. Anápolis, 100, Sala 1014, Bethaville, Barueri/SP, CEP 06404-301.
