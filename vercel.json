@@ -2,5 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/sobre", "destination": "/sobre.html", "permanent": true },
+    { "source": "/contato", "destination": "/contato.html", "permanent": true },
+    { "source": "/politica-de-privacidade", "destination": "/privacidade.html", "permanent": true },
+    { "source": "/ecossistema", "destination": "/solucoes.html", "permanent": true },
+    { "source": "/realty", "destination": "/solucoes.html#realty", "permanent": true },
+    { "source": "/connect", "destination": "/solucoes.html#connect", "permanent": true },
+    { "source": "/market", "destination": "/solucoes.html#market", "permanent": true },
+    { "source": "/para-condominios", "destination": "/solucoes.html", "permanent": true },
+    { "source": "/para-empresas", "destination": "/solucoes.html", "permanent": true },
+    { "source": "/investidores", "destination": "/sobre.html", "permanent": true }
+  ]
 }

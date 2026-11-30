@@ -15,10 +15,10 @@ npm run preview   # serve o dist/ em http://127.0.0.1:5102
 
 ## Publicar na Vercel
 
-1. Importar esta pasta (ou o repositório dela) na Vercel. O `vercel.json` já define build `npm run build` e saída `dist`.
-2. Em Settings → Environment Variables, cadastrar as mesmas variáveis do site-condomaps (ver `.env.example`):
-   `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`.
-3. Sem essas variáveis o site funciona, mas o formulário responde que não conseguiu enviar e indica o WhatsApp.
+Já configurado: projeto `site-condomaps` na Vercel (domínio www.condomaps.com.br). Todo push na `main` publica.
+O `vercel.json` define build, saída `dist` e os redirecionamentos dos endereços do site antigo.
+Variáveis (já cadastradas, ver `.env.example`): `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`.
+Sem elas o site funciona, mas o formulário responde que não conseguiu enviar e indica o WhatsApp.
 
 ## Onde fica cada coisa
 

@@ -1,8 +1,10 @@
-# CLAUDE.md — Site CondoMaps v2
+# CLAUDE.md — Site CondoMaps
 
 Site institucional da CondoMaps (www.condomaps.com.br), feito a partir do template comprado **Nexsas** (tema
-`ai-chatbot`, licença Regular). Substitui o `../site-condomaps` (Next.js), que fica como referência de conteúdo,
-contatos e envio de formulário. Responder sempre em **português**.
+`ai-chatbot`, licença Regular). Em 2026-11-30 substituiu o site antigo (Next.js) no mesmo repositório
+(`deleonleite-condomaps/site-condomaps`) e no mesmo projeto da Vercel. O site antigo ficou na branch/tag
+`site-antigo-nextjs` e em `../backups/site-condomaps-antigo-2026-11-30.zip` (consulta:
+`git show site-antigo-nextjs:caminho/do/arquivo`). Responder sempre em **português**.
 
 ## Comandos
 
@@ -104,7 +106,7 @@ Originais: `docs/marca/Logos da CondoMaps 01.png` (horizontal) e `02.png` (verti
   CondoMaps. **Valores de licença e royalties ainda não definidos: não publicar números.**
 - Fotos: só as enviadas pelo dono (hoje as 4 do topo da home). Seção que dependa de outra foto: usar cor/símbolo
   da marca ou não usar. Foto nova: converter para `.webp` (1920 e 960 px), nunca PNG de vários MB.
-- Contatos (iguais ao site antigo, `../site-condomaps/src/content/site.ts`): contato@condomaps.com.br,
+- Contatos (iguais ao site antigo, `src/content/site.ts` na tag `site-antigo-nextjs`): contato@condomaps.com.br,
   WhatsApp +55 11 92740-5838, Instagram @condomaps, Cal.com para reunião. CNPJ 69.955.716/0001-49.
   Endereço: Av. Anápolis, 100, Sala 1014, Bethaville, Barueri/SP, CEP 06404-301.
 - Política de privacidade: sem o nome de pessoa do encarregado (decisão do dono).
@@ -115,7 +117,7 @@ Originais: `docs/marca/Logos da CondoMaps 01.png` (horizontal) e `02.png` (verti
 redirect de volta). Mesmos campos e regras do site antigo: validação estrita (campo desconhecido = recusa), campo isca
 `company_fax`, consentimento obrigatório, nenhum dado pessoal em log. Franquia: `interesse=franquia` + `regiao`
 (cidade/UF) obrigatório. Envio pelo **Resend** com `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`
-(ver `.env.example`; valores no `.env.local` do site antigo). Localmente (`npm run dev`) a função não roda: o
+(ver `.env.example`; valores no `.env.local` desta pasta, que não vai para o Git, e na Vercel). Localmente (`npm run dev`) a função não roda: o
 formulário mostra a mensagem de erro, é esperado.
 
 ## Antes de dar algo por pronto
@@ -128,5 +130,8 @@ formulário mostra a mensagem de erro, é esperado.
 
 ## Publicação (Vercel)
 
-`vercel.json` já define `npm run build` → `dist`; `api/` vira função. Cadastrar as 3 variáveis do Resend.
-Testar no endereço `.vercel.app` antes de apontar o domínio `www.condomaps.com.br` (hoje no site antigo).
+Projeto **site-condomaps** (time condomaps) com o domínio **www.condomaps.com.br**. Todo push na `main` publica
+sozinho. `vercel.json` define `npm run build` → `dist`, o framework (vite) e os **redirecionamentos dos endereços do
+site antigo** (`/sobre`, `/contato`, `/realty`...): não remover. `api/` vira função; as 3 variáveis do Resend já
+estão cadastradas. Voltar ao site antigo, se precisar: no painel da Vercel, Deployments → deploy antigo → Promote
+(ou "Instant Rollback").
